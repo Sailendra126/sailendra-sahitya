@@ -95,7 +95,7 @@
     border-bottom: 1px solid transparent;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.6s ease 0.35s;
+    transition: opacity 0.7s ease 1.45s;
   }
   body.is-open .nav {
     opacity: 1;
@@ -138,18 +138,52 @@
       max(24px, env(safe-area-inset-top))
       20px
       max(24px, env(safe-area-inset-bottom));
-    overflow: auto;
+    overflow: hidden;
+    perspective: 1800px;
     background:
-      radial-gradient(ellipse at 50% 20%, #fffaf4 0%, #f3eadf 70%);
+      radial-gradient(ellipse at 50% 30%, #f7f1e6 0%, #e7d8c4 78%);
     text-align: center;
-    transition: opacity 0.7s ease, transform 0.8s ease;
+    transition: opacity 0.8s ease 1.55s;
   }
   body.is-open .gate {
     opacity: 0;
-    transform: translateY(-28px);
     pointer-events: none;
   }
-  .gate-card { width: min(520px, 100%); }
+  .book {
+    width: min(440px, calc(100% - 8px));
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .book-page {
+    position: absolute;
+    inset: 8px 0 8px 10px;
+    background: #fffaf4;
+    border: 1px solid rgba(154, 120, 68, 0.35);
+    box-shadow: inset 8px 0 14px rgba(90, 50, 30, 0.05);
+  }
+  .gate-card {
+    position: relative;
+    width: 100%;
+    padding: 34px 22px 30px;
+    background:
+      linear-gradient(90deg, #efe0cc 0%, #fffaf4 9%, #fffaf4 100%);
+    border: 1px solid rgba(154, 120, 68, 0.5);
+    box-shadow: 16px 22px 40px rgba(70, 36, 24, 0.16);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition: transform 1.8s cubic-bezier(0.42, 0.02, 0.18, 1);
+  }
+  .gate-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    background: linear-gradient(90deg, rgba(109, 42, 56, 0.16), rgba(109, 42, 56, 0));
+  }
+  body.is-open .gate-card { transform: rotateY(-155deg); }
   .blessing {
     margin: 0;
     color: var(--gold);
@@ -226,13 +260,9 @@
 
   main {
     opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    transition: opacity 0.9s ease 1.25s;
   }
-  body.is-open main {
-    opacity: 1;
-    transform: none;
-  }
+  body.is-open main { opacity: 1; }
   .hero {
     padding: 36px 20px 20px;
     text-align: center;
@@ -450,6 +480,50 @@
     color: var(--muted);
     font-size: 1.02rem;
   }
+  .ask {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 24px 18px;
+    background: rgba(60, 32, 28, 0.38);
+  }
+  .ask[hidden] { display: none; }
+  .ask-card {
+    width: min(440px, 100%);
+    padding: 28px 22px 22px;
+    text-align: center;
+    background: #fffaf4;
+    border: 1px solid rgba(154, 120, 68, 0.55);
+    box-shadow: 0 24px 50px rgba(40, 18, 14, 0.22);
+  }
+  .ask-card h2 {
+    margin: 8px 0 0;
+    font-weight: 500;
+    font-size: 2rem;
+    color: var(--wine);
+  }
+  .ask-card p { margin: 12px 0 0; }
+  .ask-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .ask-actions button {
+    min-width: 108px;
+    padding: 11px 16px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--wine);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ask-actions .yes { background: var(--wine); color: #fffaf4; border-color: var(--wine); }
 
   footer {
     margin-top: 48px;
@@ -524,8 +598,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .gate, .nav, main, .petal { transition: none; animation: none; }
-    main, .nav { opacity: 1; transform: none; }
+    .gate, .gate-card, .nav, main, .petal { transition: none; animation: none; }
+    main, .nav { opacity: 1; }
+    body.is-open .gate-card { transform: none; }
     body.is-open .petal { display: none; }
   }
 </style>
@@ -549,6 +624,8 @@
   </header>
 
   <div class="gate" id="gate">
+    <div class="book">
+      <div class="book-page" aria-hidden="true"></div>
     <div class="gate-card">
       <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
       <div class="crest" aria-hidden="true">
@@ -564,6 +641,7 @@
       <p class="when">6 – 14 December 2026</p>
       <button class="open-btn" id="open" type="button">Open the invitation</button>
       <p class="hint">A private page for family and friends.</p>
+    </div>
     </div>
   </div>
 
@@ -616,7 +694,7 @@
           <p class="place">K Town Resort</p>
           <div class="links">
             <a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="">Save this date</a>
+            <a class="one" href="haldi.ics">Save this date</a>
           </div>
         </article>
         <article class="event"
@@ -632,7 +710,7 @@
           <p class="place">Great Escape</p>
           <div class="links">
             <a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="">Save this date</a>
+            <a class="one" href="sangeeth.ics">Save this date</a>
           </div>
         </article>
       </div>
@@ -653,7 +731,7 @@
           <p class="address">SVRS Brundavanam, Saroornagar</p>
           <div class="links">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="">Save this date</a>
+            <a class="one" href="pelli-koduku.ics">Save this date</a>
           </div>
         </article>
       </div>
@@ -692,7 +770,7 @@
           <p class="address">SVRS Brundavanam, Saroornagar</p>
           <div class="links">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="">Save this date</a>
+            <a class="one" href="vratham.ics">Save this date</a>
           </div>
         </article>
       </div>
@@ -708,10 +786,10 @@
         <div><strong id="cd-s">—</strong><span>Seconds</span></div>
       </div>
       <div class="save">
-        <p>One link places every ceremony on your calendar — Haldi, Sangeeth, Pelli Koduku, the marriage, and Vratham — each with a reminder.</p>
-        <a class="ghost" id="save-all" href="">Save all the dates</a>
+        <p>Haldi, Sangeeth, Pelli Koduku, the marriage, and Vratham, each with a reminder the day before and again two hours before.</p>
+        <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
         <p class="status" id="status" role="status"></p>
-        <p class="fine">A reminder arrives the day before each ceremony, and again two hours before it begins. It opens in Apple Calendar, Google Calendar, and Outlook. This page itself needs no internet. Maps open only when you ask for directions.</p>
+        <p class="fine">You will be asked before anything is added. Yes opens your phone’s calendar — Apple Calendar, Google Calendar, or Outlook — so you can keep every ceremony. On WhatsApp, send the invitation link rather than the calendar file. The file alone opens as a document.</p>
       </div>
     </section>
 
@@ -758,12 +836,25 @@
     <p class="script">We will be glad of your blessing.</p>
   </footer>
 
+  <div class="ask" id="ask" hidden>
+    <div class="ask-card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+      <p class="blessing">Your calendar</p>
+      <h2 id="ask-title">Add these events?</h2>
+      <p id="ask-copy"></p>
+      <div class="ask-actions">
+        <button type="button" id="ask-no">No</button>
+        <button type="button" class="yes" id="ask-yes">Yes</button>
+      </div>
+    </div>
+  </div>
+
   <noscript><style>.gate { display: none !important; } main, .nav { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }</style></noscript>
 <script>
 (function () {
   var gate = document.getElementById("gate");
   var main = document.querySelector("main");
   main.inert = true;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("open").addEventListener("click", function () {
     window.scrollTo(0, 0);
     document.body.classList.add("is-open");
@@ -772,7 +863,7 @@
       gate.hidden = true;
       window.scrollTo(0, 0);
       document.getElementById("welcome").focus({ preventScroll: true });
-    }, 900);
+    }, reduceMotion ? 0 : 2500);
   });
 
   function parseStamp(stamp) {
@@ -836,49 +927,40 @@
     lines.push("END:VCALENDAR");
     return lines.map(fold).join("\r\n") + "\r\n";
   }
-  function deliver(ics, name) {
-    var file = new File([ics], name, { type: "text/calendar" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      return navigator.share({ files: [file], title: "Sailendra and Sahitya" }).then(function () {
-        return "shared";
-      }).catch(function (error) {
-        if (error && error.name === "AbortError") return "cancelled";
-        return save(ics, name);
-      });
-    }
-    return Promise.resolve(save(ics, name));
+  var ask = document.getElementById("ask");
+  var askCopy = document.getElementById("ask-copy");
+  var pendingCalendar = "";
+  var allMessage = "Haldi, Sangeeth, Pelli Koduku, the marriage, and Vratham are here, with the time, the place, and a reminder for each. Would you like to add them to your calendar?";
+  function showAsk(url, message) {
+    pendingCalendar = url;
+    askCopy.textContent = message;
+    ask.hidden = false;
+    document.getElementById("ask-yes").focus();
   }
-  function save(ics, name) {
-    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    var link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    return "downloaded";
+  function closeAsk() {
+    ask.hidden = true;
+    pendingCalendar = "";
   }
-  var status = document.getElementById("status");
+  document.getElementById("ask-no").addEventListener("click", closeAsk);
+  ask.addEventListener("click", function (event) {
+    if (event.target === ask) closeAsk();
+  });
+  document.getElementById("ask-yes").addEventListener("click", function () {
+    if (!pendingCalendar) return;
+    window.location.assign(pendingCalendar);
+  });
   document.getElementById("save-all").addEventListener("click", function (event) {
     event.preventDefault();
-    deliver(buildCalendar(events), "Sailendra-and-Sahitya-Wedding.ics").then(function (result) {
-      if (result === "cancelled") { status.textContent = ""; return; }
-      status.textContent = result === "shared"
-        ? "Choose Calendar, and add all five ceremonies."
-        : "Open the downloaded file and choose Add All. Each ceremony includes a reminder.";
-    });
+    showAsk(event.currentTarget.getAttribute("href"), allMessage);
   });
-  events.forEach(function (event) {
-    var link = event.node.querySelector(".one");
+  events.forEach(function (item) {
+    var link = item.node.querySelector(".one");
     if (!link) return;
     link.addEventListener("click", function (click) {
       click.preventDefault();
-      var label = event.node.querySelector("h3");
-      deliver(buildCalendar([event]), event.id + "-Sailendra-Sahitya.ics").then(function (result) {
-        if (result === "cancelled") return;
-        status.textContent = "Saved " + (label ? label.textContent : "this ceremony") + " to a calendar file.";
-      });
+      var label = item.node.querySelector("h3");
+      var name = label ? label.textContent : "This ceremony";
+      showAsk(link.getAttribute("href"), name + " is ready, with a reminder. Would you like to add it to your calendar?");
     });
   });
 

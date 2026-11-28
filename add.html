@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add the wedding dates — Sailendra &amp; Sahitya</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f0e6'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%236d2a38'%3ESS%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Great Vibes"; src: url("fonts/great-vibes.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+    color: #3c2c29;
+    background: radial-gradient(ellipse at 50% 0%, #fffaf4, #f3eadf 70%);
+    font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  .card {
+    width: min(480px, 100%);
+    padding: 32px 22px 24px;
+    text-align: center;
+    background: #fffaf4;
+    border: 1px solid rgba(154, 120, 68, 0.55);
+    box-shadow: 0 24px 50px rgba(40, 18, 14, 0.12);
+  }
+  .blessing { margin: 0; color: #9a7844; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.78rem; }
+  h1 { margin: 10px 0 0; font-weight: 500; font-size: clamp(2rem, 8vw, 2.6rem); color: #6d2a38; }
+  .script { margin: 8px 0 0; font-family: "Great Vibes", cursive; font-size: 2.4rem; color: #6d2a38; }
+  ul { margin: 18px 0 0; padding: 0; list-style: none; text-align: left; }
+  li { padding: 10px 0; border-top: 1px solid rgba(154, 120, 68, 0.35); }
+  li strong { display: block; color: #6d2a38; font-weight: 500; font-size: 1.25rem; }
+  .ask { margin: 18px 0 0; }
+  .actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+  button, .back {
+    min-width: 108px;
+    padding: 11px 16px;
+    border: 1px solid #9a7844;
+    background: transparent;
+    color: #6d2a38;
+    font-family: inherit;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .yes { background: #6d2a38; color: #fffaf4; border-color: #6d2a38; }
+  .note { margin: 16px 0 0; color: #746159; font-size: 1rem; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="blessing">Sailendra &amp; Sahitya</p>
+    <p class="script">The celebrations</p>
+    <h1>Add these to your calendar?</h1>
+    <p class="ask">All five ceremonies are here, each with a reminder the day before and again two hours before. Would you like to add them?</p>
+    <ul>
+      <li><strong>Haldi</strong>Sunday, 6 December, 9:00 AM · K Town Resort</li>
+      <li><strong>Sangeeth</strong>Sunday, 6 December, 6:00 PM · Great Escape</li>
+      <li><strong>Pelli Koduku</strong>Saturday, 12 December, 8:00 AM · Home, SVRS Brundavanam</li>
+      <li><strong>Marriage</strong>Sunday, 13 December, muhurtham 8:37 PM · VMR Convention</li>
+      <li><strong>Vratham</strong>Monday, 14 December, 9:00 AM · Home, SVRS Brundavanam</li>
+    </ul>
+    <div class="actions">
+      <a class="back" href="./">No</a>
+      <button class="yes" id="yes" type="button">Yes</button>
+    </div>
+    <p class="note">Yes opens your phone’s calendar so you can keep every date.</p>
+  </main>
+<script>
+  document.getElementById("yes").addEventListener("click", function () {
+    window.location.assign("sailendra-sahitya.ics");
+  });
+</script>
+</body>
+</html>
