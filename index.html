@@ -57,7 +57,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body {
     margin: 0;
     color: var(--ink);
@@ -95,7 +95,7 @@
     border-bottom: 1px solid transparent;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.7s ease 1.45s;
+    transition: opacity 0.35s ease;
   }
   body.is-open .nav {
     opacity: 1;
@@ -139,11 +139,10 @@
       20px
       max(24px, env(safe-area-inset-bottom));
     overflow: hidden;
-    perspective: 1800px;
     background:
       radial-gradient(ellipse at 50% 30%, #f7f1e6 0%, #e7d8c4 78%);
     text-align: center;
-    transition: opacity 0.8s ease 1.55s;
+    transition: opacity 0.35s ease;
   }
   body.is-open .gate {
     opacity: 0;
@@ -169,10 +168,6 @@
       linear-gradient(90deg, #efe0cc 0%, #fffaf4 9%, #fffaf4 100%);
     border: 1px solid rgba(154, 120, 68, 0.5);
     box-shadow: 16px 22px 40px rgba(70, 36, 24, 0.16);
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-    transition: transform 1.8s cubic-bezier(0.42, 0.02, 0.18, 1);
   }
   .gate-card::before {
     content: "";
@@ -183,7 +178,6 @@
     width: 16px;
     background: linear-gradient(90deg, rgba(109, 42, 56, 0.16), rgba(109, 42, 56, 0));
   }
-  body.is-open .gate-card { transform: rotateY(-155deg); }
   .blessing {
     margin: 0;
     color: var(--gold);
@@ -260,7 +254,7 @@
 
   main {
     opacity: 0;
-    transition: opacity 0.9s ease 1.25s;
+    transition: opacity 0.4s ease;
   }
   body.is-open main { opacity: 1; }
   .hero {
@@ -325,7 +319,7 @@
     color: var(--wine);
   }
 
-  section { scroll-margin-top: 76px; }
+  section, .day, .wedding-panel, h2, h3 { scroll-margin-top: 88px; }
   .section {
     width: min(820px, calc(100% - 32px));
     margin: 10px auto 20px;
@@ -391,6 +385,7 @@
   }
   .place { margin: 0; }
   .address { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .vibe { margin: 4px 0 0; color: var(--muted); font-style: italic; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
   .links a, .textish {
     font-size: 0.78rem;
@@ -417,6 +412,7 @@
     color: var(--wine);
   }
   .wedding-panel .quiet { margin: 12px 0 0; font-style: italic; color: var(--muted); }
+  .wedding-panel .links { justify-content: center; }
   .ghost {
     display: inline-block;
     margin-top: 16px;
@@ -618,7 +614,6 @@
         <li><a href="#invitation">Invitation</a></li>
         <li><a href="#celebrations">Celebrations</a></li>
         <li><a href="#dates">Dates</a></li>
-        <li><a href="#places">Places</a></li>
       </ul>
     </nav>
   </header>
@@ -665,10 +660,7 @@
       <p class="weds">weds</p>
       <p class="names">Sahitya</p>
       <p class="role">Daughter of Godavarthi Nagendra Vara Prasad and Veera Venkata Parvathi Padmaja</p>
-      <p>The celebrations open on Sunday, 6 December, with Haldi at nine in the morning at K Town Resort and Sangeeth at six in the evening at Great Escape. We hope you will spend that whole day with us.</p>
-      <p>On Saturday, 12 December, Pelli Koduku is at eight in the morning at our home, SVRS Brundavanam, Saroornagar.</p>
-      <p>On Sunday, 13 December, we marry at VMR Convention. The muhurtham is at 8:37 in the evening.</p>
-      <p>On Monday, 14 December, Vratham is at nine in the morning, again at our home.</p>
+      <p>We would be glad of your presence. The schedule below is the one place to find each time and place.</p>
       <p>Your presence is the blessing we hope for.</p>
       <p class="sign">Guruguri family, with love from near and dear</p>
     </article>
@@ -676,11 +668,11 @@
     <section class="section" id="celebrations">
       <p class="blessing">The days of celebration</p>
       <h2>Come, be with us</h2>
-      <p class="lede">Five gatherings, from the first morning of Haldi to the quiet of Vratham. All times are India time.</p>
+      <p class="lede">All times are India time (IST, GMT+5:30). Please arrive a little before the time shown. That is when we begin.</p>
 
       <div class="day">
-        <p class="day-label"><strong>Sunday, 6 December</strong><span>A full day with us</span></p>
-        <p class="day-note">Please stay from the morning ceremony through the evening.</p>
+        <p class="day-label"><strong>Sunday, 6 December</strong><span>Two gatherings</span></p>
+        <p class="day-note">Haldi begins at 9:00 AM and Sangeeth begins at 6:00 PM, at different places. The afternoon between them is free. You are welcome for either gathering, or for both.</p>
         <article class="event"
           data-id="haldi"
           data-title="Haldi — Sailendra &amp; Sahitya"
@@ -689,12 +681,14 @@
           data-location="K Town Resort"
           data-url="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8"
           data-details="Haldi of Sailendra and Sahitya. Sunday 6 December 2026, 9:00 AM, K Town Resort. The day continues with Sangeeth at 6:00 PM at Great Escape.">
-          <p class="time">9:00 in the morning</p>
+          <p class="time">9:00 AM</p>
           <h3>Haldi</h3>
           <p class="place">K Town Resort</p>
+          <p class="address">Manneguda, ORR Exit 12, Hyderabad</p>
+          <p class="vibe">Yellow or white is the usual dress.</p>
           <div class="links">
             <a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="haldi.ics">Save this date</a>
+            <a class="one" href="haldi.ics" data-name="Haldi">Save this date</a>
           </div>
         </article>
         <article class="event"
@@ -705,12 +699,13 @@
           data-location="Great Escape"
           data-url="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9"
           data-details="Sangeeth of Sailendra and Sahitya. Sunday 6 December 2026, 6:00 PM, Great Escape.">
-          <p class="time">6:00 in the evening</p>
+          <p class="time">6:00 PM</p>
           <h3>Sangeeth</h3>
           <p class="place">Great Escape</p>
+          <p class="vibe">Bright colours, festive dress.</p>
           <div class="links">
             <a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="sangeeth.ics">Save this date</a>
+            <a class="one" href="sangeeth.ics" data-name="Sangeeth">Save this date</a>
           </div>
         </article>
       </div>
@@ -725,13 +720,14 @@
           data-location="SVRS Brundavanam, Saroornagar, Hyderabad"
           data-url="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad"
           data-details="Pelli Koduku of Sailendra and Sahitya. Saturday 12 December 2026, 8:00 AM, at home, SVRS Brundavanam, Saroornagar.">
-          <p class="time">8:00 in the morning</p>
+          <p class="time">8:00 AM</p>
           <h3>Pelli Koduku</h3>
           <p class="place">Our home</p>
-          <p class="address">SVRS Brundavanam, Saroornagar</p>
+          <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+          <p class="vibe">Traditional dress.</p>
           <div class="links">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="pelli-koduku.ics">Save this date</a>
+            <a class="one" href="pelli-koduku.ics" data-name="Pelli Koduku">Save this date</a>
           </div>
         </article>
       </div>
@@ -739,11 +735,15 @@
       <div class="wedding-panel">
         <p class="blessing">The marriage</p>
         <h3>Sunday, 13 December</h3>
-        <p class="when">Muhurtham · 8:37 in the evening</p>
+        <p class="when">Muhurtham · 8:37 PM</p>
         <p class="place">VMR Convention</p>
         <p class="address">Nagarjuna Sagar Road, near Injapur, Hyderabad</p>
         <p class="quiet">Vows, the blessings of both families, and the beginning of their home.</p>
-        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+        <p class="vibe">Traditional silk.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="marriage.ics" data-name="The marriage">Save this date</a>
+        </div>
         <article class="event" hidden
           data-id="marriage"
           data-title="Marriage — Sailendra &amp; Sahitya"
@@ -764,13 +764,14 @@
           data-location="SVRS Brundavanam, Saroornagar, Hyderabad"
           data-url="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad"
           data-details="Vratham of Sailendra and Sahitya. Monday 14 December 2026, 9:00 AM, at home, SVRS Brundavanam, Saroornagar.">
-          <p class="time">9:00 in the morning</p>
+          <p class="time">9:00 AM</p>
           <h3>Vratham</h3>
           <p class="place">Our home</p>
-          <p class="address">SVRS Brundavanam, Saroornagar</p>
+          <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+          <p class="vibe">Simple traditional dress.</p>
           <div class="links">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a class="one" href="vratham.ics">Save this date</a>
+            <a class="one" href="vratham.ics" data-name="Vratham">Save this date</a>
           </div>
         </article>
       </div>
@@ -778,7 +779,7 @@
 
     <section class="section" id="dates">
       <p class="blessing">Until the muhurtham</p>
-      <h2>13 December, 8:37 in the evening</h2>
+      <h2>13 December, 8:37 PM</h2>
       <div class="count" id="count" aria-label="Time until the wedding">
         <div><strong id="cd-d">—</strong><span>Days</span></div>
         <div><strong id="cd-h">—</strong><span>Hours</span></div>
@@ -786,41 +787,11 @@
         <div><strong id="cd-s">—</strong><span>Seconds</span></div>
       </div>
       <div class="save">
-        <p>Haldi, Sangeeth, Pelli Koduku, the marriage, and Vratham, each with a reminder the day before and again two hours before.</p>
         <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
-        <p class="status" id="status" role="status"></p>
-        <p class="fine">You will be asked before anything is added. Yes opens your phone’s calendar — Apple Calendar, Google Calendar, or Outlook — so you can keep every ceremony. On WhatsApp, send the invitation link rather than the calendar file. The file alone opens as a document.</p>
+        <p class="fine">One tap asks if you would like every ceremony, in India time, on your calendar. Share this page on WhatsApp. Guests can read the details here and add the dates from the browser.</p>
       </div>
     </section>
 
-    <section class="section" id="places">
-      <p class="blessing">Where we gather</p>
-      <h2>The places</h2>
-      <div class="places">
-        <article>
-          <h3>K Town Resort</h3>
-          <p>Haldi · Sunday, 6 December, 9:00 AM</p>
-          <p><a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a></p>
-        </article>
-        <article>
-          <h3>Great Escape</h3>
-          <p>Sangeeth · Sunday, 6 December, 6:00 PM</p>
-          <p><a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a></p>
-        </article>
-        <article>
-          <h3>Our home</h3>
-          <p>SVRS Brundavanam, Saroornagar</p>
-          <p>Pelli Koduku on 12 December, and Vratham on 14 December.</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a></p>
-        </article>
-        <article>
-          <h3>VMR Convention</h3>
-          <p>Nagarjuna Sagar Road, near Injapur</p>
-          <p>The marriage · Sunday, 13 December, 8:37 PM</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a></p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -863,7 +834,7 @@
       gate.hidden = true;
       window.scrollTo(0, 0);
       document.getElementById("welcome").focus({ preventScroll: true });
-    }, reduceMotion ? 0 : 2500);
+    }, reduceMotion ? 0 : 420);
   });
 
   function parseStamp(stamp) {
@@ -953,14 +924,11 @@
     event.preventDefault();
     showAsk(event.currentTarget.getAttribute("href"), allMessage);
   });
-  events.forEach(function (item) {
-    var link = item.node.querySelector(".one");
-    if (!link) return;
+  document.querySelectorAll("a.one").forEach(function (link) {
     link.addEventListener("click", function (click) {
       click.preventDefault();
-      var label = item.node.querySelector("h3");
-      var name = label ? label.textContent : "This ceremony";
-      showAsk(link.getAttribute("href"), name + " is ready, with a reminder. Would you like to add it to your calendar?");
+      var name = link.getAttribute("data-name") || "This ceremony";
+      showAsk(link.getAttribute("href"), name + " is ready, in India time (IST, GMT+5:30), with a reminder. Would you like to add it to your calendar?");
     });
   });
 
