@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailendra &amp; Sahitya — Wedding Invitation</title>
 <meta name="description" content="Guruguri family invitation for the wedding celebrations of Sailendra and Sahitya, 6 to 14 December 2026.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff4e4'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%23c23b6e'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF6EE'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%239E2A2B'%3ESS%3C/text%3E%3C/svg%3E">
 <style>
   @font-face {
     font-family: "Cormorant Garamond";
@@ -44,16 +44,13 @@
   }
 
   :root {
-    --ivory: #fff6ea;
-    --paper: #fffdf9;
-    --ink: #2a2433;
-    --wine: #c23b6e;
-    --wine-deep: #0a3d4a;
-    --gold: #b56d00;
-    --teal: #0c6e78;
-    --leaf: #1c8a4e;
-    --gold-line: rgba(212, 137, 11, 0.55);
-    --muted: #5c5366;
+    --ivory: #faf6ee;
+    --paper: #fffdf8;
+    --ink: #2c221e;
+    --wine: #9e2a2b;
+    --gold: #c59b27;
+    --gold-line: rgba(197, 155, 39, 0.55);
+    --muted: #6a5c54;
     --serif: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
     --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
   }
@@ -63,11 +60,7 @@
   body {
     margin: 0;
     color: var(--ink);
-    background:
-      radial-gradient(ellipse at 8% -8%, rgba(227, 155, 18, 0.34), transparent 42%),
-      radial-gradient(ellipse at 96% 6%, rgba(194, 59, 110, 0.22), transparent 38%),
-      radial-gradient(ellipse at 78% 100%, rgba(12, 110, 120, 0.2), transparent 46%),
-      linear-gradient(180deg, #fff8ef 0%, #fff1e6 48%, #f6f3ea 100%);
+    background: var(--ivory);
     font-family: var(--serif);
     font-size: 1.2rem;
     line-height: 1.65;
@@ -95,7 +88,7 @@
     justify-content: space-between;
     gap: 16px;
     padding: 16px 7vw;
-    background: rgba(255, 246, 234, 0.92);
+    background: rgba(250, 246, 238, 0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid transparent;
     opacity: 0;
@@ -105,7 +98,7 @@
   body.is-open .nav {
     opacity: 1;
     pointer-events: auto;
-    border-bottom-color: rgba(12, 110, 120, 0.22);
+    border-bottom-color: rgba(197, 155, 39, 0.28);
   }
   .brand {
     flex: none;
@@ -124,13 +117,13 @@
     list-style: none;
   }
   .nav-links a {
-    color: var(--teal);
+    color: var(--ink);
     text-decoration: none;
     font-size: 0.78rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
-  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover { color: var(--wine); }
 
   .gate {
     position: fixed;
@@ -144,11 +137,7 @@
       20px
       max(24px, env(safe-area-inset-bottom));
     overflow: hidden;
-    background:
-      radial-gradient(ellipse at 18% 20%, rgba(227, 155, 18, 0.45), transparent 42%),
-      radial-gradient(ellipse at 86% 18%, rgba(194, 59, 110, 0.28), transparent 40%),
-      radial-gradient(ellipse at 50% 100%, rgba(12, 110, 120, 0.28), transparent 46%),
-      linear-gradient(160deg, #fff4df 0%, #ffe8ef 52%, #e7f4f2 100%);
+    background: var(--ivory);
     text-align: center;
     transition: opacity 0.35s ease;
   }
@@ -164,17 +153,16 @@
   .book-page {
     position: absolute;
     inset: 8px 0 8px 10px;
-    background: linear-gradient(180deg, #fffdf8, #fff3e4);
-    border: 1px solid rgba(12, 110, 120, 0.28);
+    background: var(--paper);
+    border: 1px solid var(--gold-line);
     box-shadow: inset 8px 0 14px rgba(90, 50, 30, 0.05);
   }
   .gate-card {
     position: relative;
     width: 100%;
     padding: 34px 22px 30px;
-    background:
-      linear-gradient(90deg, #f6d7a2 0%, #fffdf8 10%, #fffdf8 100%);
-    border: 1px solid rgba(194, 59, 110, 0.35);
+    background: linear-gradient(90deg, #f3e6c8 0%, var(--paper) 9%, var(--paper) 100%);
+    border: 1px solid var(--gold-line);
     box-shadow: 16px 22px 40px rgba(70, 36, 24, 0.16);
   }
   .gate-card::before {
@@ -184,11 +172,11 @@
     top: 0;
     bottom: 0;
     width: 16px;
-    background: linear-gradient(90deg, rgba(194, 59, 110, 0.28), rgba(227, 155, 18, 0));
+    background: linear-gradient(90deg, rgba(197, 155, 39, 0.28), rgba(197, 155, 39, 0));
   }
   .blessing {
     margin: 0;
-    color: var(--gold);
+    color: var(--wine);
     letter-spacing: 0.22em;
     text-transform: uppercase;
     font-size: 0.78rem;
@@ -205,7 +193,7 @@
     text-transform: uppercase;
     cursor: pointer;
   }
-  .open-btn:hover { background: rgba(227, 155, 18, 0.16); }
+  .open-btn:hover { background: rgba(197, 155, 39, 0.12); }
   .gate .hint {
     margin: 16px 0 0;
     color: var(--muted);
@@ -233,7 +221,7 @@
     line-height: 1;
   }
   .crest-letters span:first-child { color: var(--wine); transform: translate(-2px, 4px); }
-  .crest-letters span:last-child { color: var(--teal); transform: translate(2px, 10px); }
+  .crest-letters span:last-child { color: var(--wine); transform: translate(2px, 10px); }
 
   .kicker {
     margin: 22px 0 0;
@@ -256,7 +244,7 @@
   }
   .amp {
     font-family: var(--script);
-    color: var(--gold);
+    color: var(--wine);
     font-style: italic;
   }
 
@@ -265,32 +253,6 @@
     transition: opacity 0.4s ease;
   }
   body.is-open main { opacity: 1; }
-  .hero {
-    padding: 36px 20px 20px;
-    text-align: center;
-  }
-  .hero h1 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 0 0.28em;
-    margin: 10px auto 0;
-    padding: 0.16em 16px 0.28em;
-    overflow: visible;
-    font-family: var(--script);
-    font-weight: 400;
-    font-size: clamp(3.2rem, 7vw, 5.2rem);
-    line-height: 1.15;
-    color: var(--wine);
-  }
-  .parents {
-    max-width: 40rem;
-    margin: 18px auto 0;
-    color: var(--ink);
-    font-size: 1.15rem;
-  }
-  .parents p { margin: 0.35rem 0; }
   .when {
     margin: 18px 0 0;
     color: var(--wine);
@@ -298,20 +260,43 @@
     font-size: 1.35rem;
   }
 
+  .band {
+    width: 100%;
+    padding: 8px 0 28px;
+  }
+  .band-open {
+    padding-top: 28px;
+    background: linear-gradient(180deg, #faf6ee 0%, #faf6ee 76%, #fdf8e7 100%);
+  }
+  .band-haldi {
+    background: linear-gradient(180deg, #fdf8e7 0%, #fdf8e7 72%, #f7eef2 100%);
+  }
+  .band-sangeeth {
+    background: linear-gradient(180deg, #f7eef2 0%, #f4eff8 58%, #fbf3ec 100%);
+  }
+  .band-pelli {
+    background: linear-gradient(180deg, #fbf3ec 0%, #fbf3ec 72%, #f9f1e4 100%);
+  }
+  .band-marriage {
+    background: linear-gradient(180deg, #f9f1e4 0%, #f9f1e4 74%, #f3f7f2 100%);
+  }
+  .band-vratham {
+    background: linear-gradient(180deg, #f3f7f2 0%, #f3f7f2 76%, #faf6ee 100%);
+  }
+  .band-dates { background: #faf6ee; }
   .frame {
     width: min(680px, calc(100% - 32px));
-    margin: 28px auto;
+    margin: 12px auto 8px;
     padding: 42px 28px;
     text-align: center;
-    background:
-      linear-gradient(#fffdf9, #fffdf9) padding-box,
-      linear-gradient(135deg, #e39b12, #c23b6e 48%, #0c6e78) border-box;
-    border: 2px solid transparent;
-    box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(227, 155, 18, 0.35);
+    background: var(--paper);
+    border: 1px solid var(--gold-line);
+    box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(197, 155, 39, 0.28);
   }
   .frame p { margin: 0 0 1rem; }
   .frame .names {
     margin: 0.2rem 0;
+    font-weight: 400;
     font-family: var(--script);
     font-size: clamp(2.8rem, 8vw, 4rem);
     line-height: 1;
@@ -320,7 +305,7 @@
   .role { margin: 0 0 0.8rem; color: var(--muted); font-size: 1.05rem; }
   .weds {
     margin: 0.2rem 0 0.4rem;
-    color: var(--gold);
+    color: var(--wine);
     font-style: italic;
   }
   .sign {
@@ -341,7 +326,7 @@
     font-family: var(--serif);
     font-weight: 500;
     font-size: clamp(2.4rem, 6vw, 3.4rem);
-    color: var(--teal);
+    color: var(--ink);
   }
   .lede {
     max-width: 36rem;
@@ -359,7 +344,7 @@
     margin: 0;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--gold-line);
-    color: var(--gold);
+    color: var(--wine);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 0.78rem;
@@ -373,33 +358,26 @@
   }
   .day-note {
     margin: 10px 0 0;
-    color: var(--teal);
+    color: var(--ink);
     font-style: italic;
     text-align: left;
   }
   .event { padding: 16px 0 10px 14px; border-left: 4px solid var(--gold); }
-  .event-haldi { border-left-color: #e39b12; }
-  .event-sangeeth { border-left-color: #c23b6e; }
-  .event-pelli { border-left-color: #0c6e78; }
-  .event-vratham { border-left-color: #1c8a4e; }
   .event + .event { border-top: 1px dashed var(--gold-line); }
   .time {
     margin: 0;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 0.78rem;
-    color: var(--gold);
+    color: var(--wine);
   }
   .event h3 {
     margin: 2px 0 0;
     font-family: var(--serif);
     font-weight: 500;
     font-size: 2rem;
-    color: var(--wine);
+    color: var(--ink);
   }
-  .event-haldi h3 { color: #b86e00; }
-  .event-pelli h3 { color: var(--teal); }
-  .event-vratham h3 { color: var(--leaf); }
   .place { margin: 0; }
   .address { margin: 0; color: var(--muted); font-size: 1.05rem; }
   .vibe { margin: 4px 0 0; color: var(--muted); font-style: italic; }
@@ -418,17 +396,16 @@
     margin: 36px auto 0;
     padding: 42px 24px 32px;
     text-align: center;
-    background:
-      linear-gradient(160deg, rgba(255, 236, 214, 0.95), rgba(255, 228, 236, 0.92) 55%, rgba(226, 244, 242, 0.95));
-    border: 1px solid rgba(194, 59, 110, 0.35);
-    box-shadow: inset 0 0 0 6px rgba(255, 253, 249, 0.7);
+    background: var(--paper);
+    border: 1px solid var(--gold-line);
+    box-shadow: inset 0 0 0 6px rgba(250, 246, 238, 0.85);
   }
   .wedding-panel h3 {
     margin: 6px 0 0;
     font-family: var(--serif);
     font-weight: 500;
     font-size: clamp(2.2rem, 6vw, 3rem);
-    color: var(--wine);
+    color: var(--ink);
   }
   .wedding-panel .quiet { margin: 12px 0 0; font-style: italic; color: var(--muted); }
   .wedding-panel .links { justify-content: center; }
@@ -443,7 +420,7 @@
     font-size: 0.75rem;
     color: var(--wine);
   }
-  .ghost:hover { background: rgba(12, 110, 120, 0.08); }
+  .ghost:hover { background: rgba(197, 155, 39, 0.1); }
 
   .count {
     display: flex;
@@ -457,16 +434,13 @@
     font-weight: 500;
     font-size: clamp(2.4rem, 7vw, 3.6rem);
     line-height: 1;
-    color: var(--teal);
+    color: var(--ink);
   }
-  .count div:nth-child(2) strong { color: var(--wine); }
-  .count div:nth-child(3) strong { color: var(--gold); }
-  .count div:nth-child(4) strong { color: var(--leaf); }
   .count span {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 0.68rem;
-    color: var(--gold);
+    color: var(--wine);
   }
 
   .places {
@@ -505,15 +479,15 @@
     display: grid;
     place-items: center;
     padding: 24px 18px;
-    background: rgba(10, 61, 74, 0.42);
+    background: rgba(44, 34, 30, 0.4);
   }
   .ask[hidden] { display: none; }
   .ask-card {
     width: min(440px, 100%);
     padding: 28px 22px 22px;
     text-align: center;
-    background: #fffdf9;
-    border: 1px solid rgba(194, 59, 110, 0.4);
+    background: var(--paper);
+    border: 1px solid var(--gold-line);
     box-shadow: 0 24px 50px rgba(40, 18, 14, 0.22);
   }
   .ask-card h2 {
@@ -541,29 +515,28 @@
     text-transform: uppercase;
     cursor: pointer;
   }
-  .ask-actions .yes { background: var(--teal); color: #fffdf9; border-color: var(--teal); }
+  .ask-actions .yes { background: var(--wine); color: var(--ivory); border-color: var(--wine); }
 
   footer {
-    margin-top: 48px;
+    margin-top: 0;
     padding: 54px 20px 42px;
     text-align: center;
-    color: #fff4e4;
-    background:
-      linear-gradient(160deg, #0a3d4a 0%, #145c68 46%, #8d2d52 100%);
-    border-top: 4px solid #e39b12;
+    color: var(--ink);
+    background: #faf6ee;
+    border-top: 1px solid var(--gold-line);
   }
-  footer .crest { color: #f6d48a; }
-  footer .kicker { color: #f6d48a; }
+  footer .crest { color: var(--gold); }
+  footer .kicker { color: var(--wine); }
   footer h2 {
     margin: 8px 0 0;
     font-family: var(--serif);
     font-weight: 500;
     font-size: 2rem;
-    color: #fffdf9;
+    color: var(--ink);
   }
   footer .script {
     margin-top: 12px;
-    color: #ffd0df;
+    color: var(--wine);
     font-size: clamp(2rem, 6vw, 2.8rem);
   }
 
@@ -574,44 +547,26 @@
     width: 9px;
     height: 13px;
     border-radius: 80% 0 80% 0;
-    background: #f0a3c0;
+    background: #ead9cc;
     opacity: 0;
   }
   body.is-open .petal { animation: drift 14s linear infinite; }
-  .petal:nth-child(1) { left: 8%; animation-delay: 0s; background: #e39b12; }
-  .petal:nth-child(2) { left: 22%; animation-delay: -4s; background: #c23b6e; }
-  .petal:nth-child(3) { left: 40%; animation-delay: -8s; background: #0c6e78; }
-  .petal:nth-child(4) { left: 58%; animation-delay: -2s; background: #f0a3c0; }
-  .petal:nth-child(5) { left: 74%; animation-delay: -6s; background: #1c8a4e; }
-  .petal:nth-child(6) { left: 88%; animation-delay: -10s; background: #e39b12; }
+  .petal:nth-child(1) { left: 8%; animation-delay: 0s; background: #ead9cc; }
+  .petal:nth-child(2) { left: 22%; animation-delay: -4s; background: #e4d4c4; }
+  .petal:nth-child(3) { left: 40%; animation-delay: -8s; background: #e7dce6; }
+  .petal:nth-child(4) { left: 58%; animation-delay: -2s; background: #ead9cc; }
+  .petal:nth-child(5) { left: 74%; animation-delay: -6s; background: #dce6dc; }
+  .petal:nth-child(6) { left: 88%; animation-delay: -10s; background: #e4d4c4; }
   @keyframes drift {
     0% { opacity: 0; transform: translateY(0) rotate(0deg); }
     10% { opacity: 0.7; }
     100% { opacity: 0; transform: translateY(110vh) rotate(180deg); }
   }
 
-  @media (max-width: 980px) {
-    .hero h1 {
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      font-size: clamp(3.2rem, 15vw, 4.4rem);
-      line-height: 1.22;
-    }
-  }
   @media (max-width: 720px) {
     .nav { padding: 12px 14px; }
     .nav-links { gap: 12px; }
     .nav-links a { letter-spacing: 0.1em; font-size: 0.66rem; }
-    .hero { padding: 28px 16px 12px; }
-    .hero h1 {
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      font-size: clamp(2.8rem, 14vw, 3.7rem);
-      line-height: 1.28;
-      padding: 0.2em 8px 0.35em;
-    }
     .places { grid-template-columns: 1fr; }
     .frame { padding: 32px 18px; }
     .day-label { flex-direction: column; gap: 2px; }
@@ -665,21 +620,11 @@
   </div>
 
   <main id="top">
-    <header class="hero">
-      <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
-      <p class="kicker">You are invited</p>
-      <h1 id="welcome" tabindex="-1"><span>Sailendra</span> <span class="amp">&amp;</span> <span>Sahitya</span></h1>
-      <div class="parents">
-        <p>Sailendra, son of Guruguri Sailaja and Parmeshwara Reddy</p>
-        <p>Sahitya, daughter of<br>Godavarthi Nagendra Vara Prasad<br>and Veera Venkata Parvathi Padmaja</p>
-      </div>
-      <p class="when">Hyderabad · 6 to 14 December 2026</p>
-    </header>
-
-    <article class="frame" id="invitation">
+    <section class="band band-open" id="invitation">
+    <article class="frame" id="welcome" tabindex="-1">
       <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
       <p>With happiness, and with the blessings of our elders,<br>we invite you to the wedding of our children.</p>
-      <p class="names">Sailendra</p>
+      <h1 class="names">Sailendra</h1>
       <p class="role">Son of Guruguri Sailaja and Parmeshwara Reddy</p>
       <p class="weds">weds</p>
       <p class="names">Sahitya</p>
@@ -688,14 +633,16 @@
       <p>Your presence is the blessing we hope for.</p>
       <p class="sign">Guruguri family, with love from near and dear</p>
     </article>
+    </section>
 
-    <section class="section" id="celebrations">
+    <section class="band band-haldi" id="celebrations">
+      <div class="section">
       <p class="blessing">The days of celebration</p>
       <h2>Come, be with us</h2>
       <p class="lede">All times are India time (IST, GMT+5:30). Please arrive a little before the time shown. That is when we begin.</p>
 
       <div class="day">
-        <p class="day-label"><strong>Sunday, 6 December</strong><span>Two gatherings</span></p>
+        <p class="day-label"><strong>Sunday, 6 December</strong><span>Morning</span></p>
         <p class="day-note">Haldi begins at 9:00 AM and Sangeeth begins at 6:00 PM, at different places. The afternoon between them is free. You are welcome for either gathering, or for both.</p>
         <article class="event event-haldi"
           data-id="haldi"
@@ -715,6 +662,14 @@
             <a class="one" href="haldi.ics" data-name="Haldi">Save this date</a>
           </div>
         </article>
+      </div>
+      </div>
+    </section>
+
+    <section class="band band-sangeeth">
+      <div class="section">
+      <div class="day">
+        <p class="day-label"><strong>Sunday, 6 December</strong><span>Evening</span></p>
         <article class="event event-sangeeth"
           data-id="sangeeth"
           data-title="Sangeeth — Sailendra &amp; Sahitya"
@@ -733,7 +688,11 @@
           </div>
         </article>
       </div>
+      </div>
+    </section>
 
+    <section class="band band-pelli">
+      <div class="section">
       <div class="day">
         <p class="day-label"><strong>Saturday, 12 December</strong><span>At home</span></p>
         <article class="event event-pelli"
@@ -755,7 +714,10 @@
           </div>
         </article>
       </div>
+      </div>
+    </section>
 
+    <section class="band band-marriage">
       <div class="wedding-panel">
         <p class="blessing">The marriage</p>
         <h3>Sunday, 13 December</h3>
@@ -777,7 +739,10 @@
           data-url="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad"
           data-details="Marriage of Sailendra and Sahitya. Muhurtham Sunday 13 December 2026 at 8:37 PM, VMR Convention, Nagarjuna Sagar Road, near Injapur, Hyderabad."></article>
       </div>
+    </section>
 
+    <section class="band band-vratham">
+      <div class="section">
       <div class="day">
         <p class="day-label"><strong>Monday, 14 December</strong><span>At home</span></p>
         <article class="event event-vratham"
@@ -799,9 +764,11 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
-    <section class="section" id="dates">
+    <section class="band band-dates" id="dates">
+      <div class="section">
       <p class="blessing">Until the muhurtham</p>
       <h2>13 December, 8:37 PM</h2>
       <div class="count" id="count" aria-label="Time until the wedding">
@@ -813,6 +780,7 @@
       <div class="save">
         <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
         <p class="fine">One tap asks if you would like every ceremony, in India time, on your calendar. Share this page on WhatsApp. Guests can read the details here and add the dates from the browser.</p>
+      </div>
       </div>
     </section>
 
