@@ -90,11 +90,18 @@
     justify-content: space-between;
     gap: 16px;
     padding: 16px 7vw;
-    background: rgba(244, 239, 230, 0.9);
+    background: rgba(244, 239, 230, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease 0.35s;
   }
-  body.is-open .nav { border-bottom-color: rgba(154, 120, 68, 0.18); }
+  body.is-open .nav {
+    opacity: 1;
+    pointer-events: auto;
+    border-bottom-color: rgba(154, 120, 68, 0.18);
+  }
   .brand {
     flex: none;
     white-space: nowrap;
@@ -126,15 +133,20 @@
     z-index: 30;
     display: grid;
     place-items: center;
-    padding: 32px 20px;
+    height: 100dvh;
+    padding:
+      max(24px, env(safe-area-inset-top))
+      20px
+      max(24px, env(safe-area-inset-bottom));
+    overflow: auto;
     background:
       radial-gradient(ellipse at 50% 20%, #fffaf4 0%, #f3eadf 70%);
     text-align: center;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+    transition: opacity 0.7s ease, transform 0.8s ease;
   }
   body.is-open .gate {
     opacity: 0;
-    visibility: hidden;
+    transform: translateY(-28px);
     pointer-events: none;
   }
   .gate-card { width: min(520px, 100%); }
@@ -201,15 +213,28 @@
     line-height: 1.05;
     color: var(--wine);
   }
-  .gate .script { font-size: clamp(3.4rem, 11vw, 5rem); }
+  .gate .script {
+    font-size: clamp(3.1rem, 12vw, 4.6rem);
+    line-height: 1.25;
+    padding: 0.12em 0 0.2em;
+  }
   .amp {
     font-family: var(--script);
     color: var(--gold);
     font-style: italic;
   }
 
+  main {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  body.is-open main {
+    opacity: 1;
+    transform: none;
+  }
   .hero {
-    padding: 54px 20px 20px;
+    padding: 36px 20px 20px;
     text-align: center;
   }
   .hero h1 {
@@ -219,11 +244,12 @@
     align-items: baseline;
     gap: 0 0.28em;
     margin: 10px auto 0;
-    padding: 0 24px;
+    padding: 0.16em 16px 0.28em;
+    overflow: visible;
     font-family: var(--script);
     font-weight: 400;
-    font-size: clamp(3.4rem, 8vw, 5.6rem);
-    line-height: 0.95;
+    font-size: clamp(3.2rem, 7vw, 5.2rem);
+    line-height: 1.15;
     color: var(--wine);
   }
   .parents {
@@ -471,20 +497,35 @@
   }
 
   @media (max-width: 980px) {
-    .hero h1 { flex-direction: column; align-items: center; gap: 0; font-size: clamp(3.4rem, 14vw, 5rem); }
+    .hero h1 {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      font-size: clamp(3.2rem, 15vw, 4.4rem);
+      line-height: 1.22;
+    }
   }
   @media (max-width: 720px) {
-    .nav { padding: 14px 16px; }
-    .nav-links { gap: 14px; }
-    .nav-links a { letter-spacing: 0.12em; font-size: 0.68rem; }
-    .hero h1 { flex-direction: column; align-items: center; gap: 0; font-size: clamp(3.2rem, 16vw, 4.6rem); }
+    .nav { padding: 12px 14px; }
+    .nav-links { gap: 12px; }
+    .nav-links a { letter-spacing: 0.1em; font-size: 0.66rem; }
+    .hero { padding: 28px 16px 12px; }
+    .hero h1 {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      font-size: clamp(2.8rem, 14vw, 3.7rem);
+      line-height: 1.28;
+      padding: 0.2em 8px 0.35em;
+    }
     .places { grid-template-columns: 1fr; }
     .frame { padding: 32px 18px; }
     .day-label { flex-direction: column; gap: 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .gate, .petal { transition: none; animation: none; }
+    .gate, .nav, main, .petal { transition: none; animation: none; }
+    main, .nav { opacity: 1; transform: none; }
     body.is-open .petal { display: none; }
   }
 </style>
@@ -717,19 +758,21 @@
     <p class="script">We will be glad of your blessing.</p>
   </footer>
 
-  <noscript><style>.gate { display: none !important; }</style></noscript>
+  <noscript><style>.gate { display: none !important; } main, .nav { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }</style></noscript>
 <script>
 (function () {
   var gate = document.getElementById("gate");
   var main = document.querySelector("main");
   main.inert = true;
   document.getElementById("open").addEventListener("click", function () {
+    window.scrollTo(0, 0);
     document.body.classList.add("is-open");
     main.inert = false;
     window.setTimeout(function () {
       gate.hidden = true;
-      document.getElementById("welcome").focus();
-    }, 800);
+      window.scrollTo(0, 0);
+      document.getElementById("welcome").focus({ preventScroll: true });
+    }, 900);
   });
 
   function parseStamp(stamp) {
